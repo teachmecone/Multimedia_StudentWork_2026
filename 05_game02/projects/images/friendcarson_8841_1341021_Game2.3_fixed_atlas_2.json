@@ -1,0 +1,35 @@
+﻿{"frames": {
+
+"Layer1":
+{
+	"frame": {"x":0,"y":654,"w":510,"h":325},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":510,"h":325},
+	"sourceSize": {"w":510,"h":325}
+},
+"Layer1_1":
+{
+	"frame": {"x":0,"y":317,"w":590,"h":335},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":590,"h":335},
+	"sourceSize": {"w":590,"h":335}
+},
+"bat_animation_frame_11":
+{
+	"frame": {"x":0,"y":0,"w":675,"h":315},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":675,"h":315},
+	"sourceSize": {"w":675,"h":315}
+}},
+"meta": {
+	"app": "Adobe Animate",
+	"version": "27.0.1.5",
+	"image": "friendcarson_8841_1341021_Game2.3_fixed_atlas_2.png",
+	"format": "undefined",
+	"size": {"w":1024,"h":1024},
+	"scale": "1"
+}
+}
