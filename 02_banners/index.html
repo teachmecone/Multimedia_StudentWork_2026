@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  font-family: Verdana, sans-serif;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.row > .column {
+  padding: 0 8px;
+}
+
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.column {
+  float: left;
+  width: 33%;
+}
+
+/* The Modal (background) */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  padding-top: 10px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: black;
+}
+
+/* Modal Content */
+.modal-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: auto;
+  padding: 0;
+  width: 100%;
+  max-width: 1800px;
+}
+
+/* The Close Button */
+.close {
+  color: white;
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #999;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mySlides {
+  display: none;
+}
+
+.cursor {
+  cursor: pointer;
+}
+
+/* Next & previous buttons */
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -50px;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover,
+.next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+img {
+  margin-bottom: -4px;
+}
+
+.caption-container {
+  text-align: center;
+  background-color: black;
+  padding: 2px 16px;
+  color: white;
+}
+
+.demo {
+  opacity: 0.6;
+}
+
+.active,
+.demo:hover {
+  opacity: 1;
+}
+
+img.hover-shadow {
+  transition: 0.3s;
+}
+
+.hover-shadow:hover {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.51), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.centerText {
+	text-align: center;
+}
+</style>
+<body>
+
+<div style="text-align:center">
+	<img src="images/cecilLogo.png" width="120px" alt="cecil college logo" style="padding: 10px 20px;"/>
+	<div style="display: inline-block; vertical-align: top; padding-top: 0;">
+		<h2>Multimedia Production</h2>
+		<p>Fall 2026 Digital Arts & Media Design Exhibit</p>
+	</div>	
+</div>
+
+<div class="row">
+  <div class="column">
+    <img src="images/screenshots/abbyAnderson.png" style="width:100%" onclick="openModal();currentSlide(1)" class="hover-shadow cursor">
+	<h3 class="centerText">Abby Anderson</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+  <div class="column">
+    <img src="images/screenshots/aaronBarnett.png" style="width:100%" onclick="openModal();currentSlide(2)" class="hover-shadow cursor">
+	<h3 class="centerText">Aaron Barnett</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+  <div class="column">
+    <img src="images/screenshots/madelynFoley.png" style="width:100%" onclick="openModal();currentSlide(3)" class="hover-shadow cursor">
+	<h3 class="centerText">Madelyn Foley</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+  <div class="column">
+    <img src="images/screenshots/carsonFriend.png" style="width:100%" onclick="openModal();currentSlide(4)" class="hover-shadow cursor">
+	<h3 class="centerText">Carson Friend</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+  <div class="column">
+    <img src="images/screenshots/meganLeFavi.png" style="width:100%" onclick="openModal();currentSlide(5)" class="hover-shadow cursor">
+	<h3 class="centerText">Megan LeFavi</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+  <div class="column">
+    <img src="images/screenshots/coriPerazza.png" style="width:100%" onclick="openModal();currentSlide(6)" class="hover-shadow cursor">
+	<h3 class="centerText">Cori Perazza</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+  <div class="column">
+    <img src="images/screenshots/derekShinnick.png" style="width:100%" onclick="openModal();currentSlide(7)" class="hover-shadow cursor">
+	<h3 class="centerText">Derek Shinnick</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+  <div class="column">
+    <img src="images/screenshots/knoxMattoon.png" style="width:100%" onclick="openModal();currentSlide(8)" class="hover-shadow cursor">
+	<h3 class="centerText">Knox Mattoon</h3>
+	<p class="centerText">Animated Banner</p>
+  </div>
+</div>
+
+<div id="myModal" class="modal">
+	<h2 style="color: white;" class="centerText">Animated Banner</h2>
+  <span class="close cursor" onclick="closeModal()">&times;</span>
+  <div class="modal-content">
+
+    <div class="mySlides">
+      <div class="numbertext">1 / 8</div>
+      <iframe src="projects/andersonabby_LATE_8944_1302357_RECOVER_Anderson_Abigail_Flower_Animation project.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Abby Anderson</p>
+    </div>
+
+    <div class="mySlides">
+      <div class="numbertext">2 / 8</div>
+      <iframe src="projects/barnettaaron_LATE_728_1302191_barnett_lab04.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Aaron Barnett</p>
+    </div>
+
+    <div class="mySlides">
+      <div class="numbertext">3 / 8</div>
+      <iframe src="projects/foleymadelyn_LATE_2701_1302672_Animated_banner.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Madelyn Foley</p>
+    </div>
+    
+    <div class="mySlides">
+      <div class="numbertext">4 / 8</div>
+      <iframe src="projects/friendcarson_LATE_8841_1304539_Project tattoo flash banner.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Carson Friend</p>
+    </div>
+
+	  <div class="mySlides">
+      <div class="numbertext">5 / 8</div>
+      <iframe src="projects/lefavimegan_7959_1301007_LeFavi_animatedBannerProject.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Megan LeFavi</p>
+    </div>
+
+    <div class="mySlides">
+      <div class="numbertext">6 / 8</div>
+      <iframe src="projects/perazzacori_7030_1301971_perazza_lab04.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Cori Perazza</p>
+    </div>
+
+    <div class="mySlides">
+      <div class="numbertext">7 / 8</div>
+      <iframe src="projects/shinnickderek_6446_1301008_Shinnick_Lab04.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Derek Shinnick</p>
+    </div>
+
+    <div class="mySlides">
+      <div class="numbertext">8 / 8</div>
+      <iframe src="projects/mattoonknox_10741_1301062_mattoon_InformationalMagicalFruit_AnimatedGraphic_Lab04.html" scrolling="no" width="100%" height="768"></iframe>
+	  <p class="centerText">Knox Mattoon</p>
+    </div>
+    
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+    <div class="caption-container">
+      <p id="caption"></p>
+    </div>
+
+
+    <div class="column">
+      <img class="demo cursor" src="images/screenshots/abbyAnderson.png" style="width:100%" onclick="currentSlide(1)" >
+    </div>
+    <div class="column">
+      <img class="demo cursor" src="images/screenshots/aaronBarnett.png" style="width:100%" onclick="currentSlide(2)" >
+    </div>
+    <div class="column">
+      <img class="demo cursor" src="images/screenshots/madelynFoley.png" style="width:100%" onclick="currentSlide(3)">
+    </div>
+    <div class="column">
+      <img class="demo cursor" src="images/screenshots/carsonFriend.png" style="width:100%" onclick="currentSlide(4)" >
+    </div>
+	  <div class="column">
+      <img class="demo cursor" src="images/screenshots/meganLeFavi.png" style="width:100%" onclick="currentSlide(5)">
+    </div>
+    <div class="column">
+      <img class="demo cursor" src="images/screenshots/coriPerazza.png" style="width:100%" onclick="currentSlide(6)">
+    </div>
+    <div class="column">
+      <img class="demo cursor" src="images/screenshots/derekShinnick.png" style="width:100%" onclick="currentSlide(7)">
+    </div>
+    <div class="column">
+      <img class="demo cursor" src="images/screenshots/knoxMattoon.png" style="width:100%" onclick="currentSlide(8)">
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("myModal").style.display = "block";
+}
+
+function closeModal() {
+  document.getElementById("myModal").style.display = "none";
+}
+
+var slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  var i;
+  var slides = document.getElementsByClassName("mySlides");
+  var dots = document.getElementsByClassName("demo");
+  var captionText = document.getElementById("caption");
+  if (n > slides.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+  }
+  for (i = 0; i < dots.length; i++) {
+      dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+  captionText.innerHTML = dots[slideIndex-1].alt;
+}
+</script>
+    
+</body>
+</html>
